@@ -36,7 +36,7 @@ const CASE_STUDIES = {
     stack: ["Trivy", "SonarQube", "Black Duck", "Notation", "SDElements", "SHA Pinning"]
   },
   jobscraper: {
-    tag: "PERSONAL PROJECT · PYTHON + PLAYWRIGHT",
+    tag: "OPEN SOURCE · PYTHON + PLAYWRIGHT",
     title: "JobScraper & Automated ATS Apply Pipeline",
     summary:
       "End-to-end Python automation system that aggregates postings from 20+ ATS & job sources, scores CV fit, and assists with multi-step browser applications.",
@@ -45,7 +45,8 @@ const CASE_STUDIES = {
       "Implements 2-stage deduplication, weighted CV/AI-role scoring, and bidirectional Google Sheets + Excel state reconciliation.",
       "Drives a Playwright/Scrapling browser assistant with iframe traversal, cookie/modal recovery, and YAML-backed answer learning."
     ],
-    stack: ["Python", "Playwright", "Google Sheets API", "YAML", "Task Scheduler"]
+    stack: ["Python", "Playwright", "Google Sheets API", "YAML", "Task Scheduler"],
+    repo: "https://github.com/sandeep-logs/job-hunter"
   },
   "telegram-deals": {
     tag: "PERSONAL PROJECT · TELEGRAM BOT + SCRAPER",
@@ -106,6 +107,7 @@ const modalTitle = document.getElementById("modal-title");
 const modalSummary = document.getElementById("modal-summary");
 const modalBullets = document.getElementById("modal-bullets");
 const modalStack = document.getElementById("modal-stack");
+const modalRepo = document.getElementById("modal-repo");
 
 function openCaseStudy(key) {
   const data = CASE_STUDIES[key];
@@ -115,6 +117,14 @@ function openCaseStudy(key) {
   modalSummary.textContent = data.summary;
   modalBullets.innerHTML = data.bullets.map((b) => `<li>${b}</li>`).join("");
   modalStack.innerHTML = data.stack.map((s) => `<span>${s}</span>`).join("");
+  if (modalRepo) {
+    if (data.repo) {
+      modalRepo.href = data.repo;
+      modalRepo.hidden = false;
+    } else {
+      modalRepo.hidden = true;
+    }
+  }
   modal.hidden = false;
   document.body.style.overflow = "hidden";
 }
